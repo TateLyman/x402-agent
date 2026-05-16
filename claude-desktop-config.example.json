@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "x402-payment": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/x402-agent/dist/mcp-server.js"
+      ],
+      "env": {
+        "FIREBLOCKS_API_KEY": "YOUR_API_KEY_HERE",
+        "FIREBLOCKS_VAULT_ACCOUNT_ID": "32",
+        "FIREBLOCKS_PRIVATE_KEY_PATH": "/ABSOLUTE/PATH/TO/x402-agent/.secrets/your-key.key"
+      }
+    }
+  }
+}
