@@ -105,7 +105,7 @@ class X402McpServer {
 				{
 					name: "x402_get_payment_info",
 					description:
-						"Check if a URL returns HTTP 402 Payment Required without completing the payment. Use this to inspect payment requirements (amount, currency, blockchain, recipient) for ANY URL before deciding to pay. Useful when you want to see payment details first, or when a web request fails with 402.",
+						"Check if a URL returns HTTP 402 Payment Required without completing the payment or querying Fireblocks vault balances. Use this to inspect payment requirements (amount, currency, blockchain, recipient) for ANY URL before deciding to pay. Useful when you want to see payment details first, or when a web request fails with 402.",
 					inputSchema: {
 						type: "object",
 						properties: {
@@ -389,7 +389,7 @@ class X402McpServer {
 	private async handleX402GetPaymentInfo(args: { url: string }) {
 		const { url } = args;
 
-		const response = await this.httpService.get(url);
+		const response = await this.httpService.get(url, { checkBalance: false });
 
 		if (response.status === "ok") {
 			return {

@@ -200,7 +200,7 @@ npx @modelcontextprotocol/inspector node dist/mcp-server.js
 | Tool | Purpose |
 |---|---|
 | `x402_get_and_pay` | GET a URL and automatically pay if it returns 402. Signs via Fireblocks and returns the protected resource. |
-| `x402_get_payment_info` | Inspect payment requirements (amount, network, asset, payTo, scheme, transfer method) without paying. |
+| `x402_get_payment_info` | Inspect payment requirements (amount, network, asset, payTo, scheme, transfer method) without paying or querying Fireblocks balances. |
 | `http_get` | Plain GET for any URL (including localhost / internal endpoints). Suggests the x402 tools when it sees a 402. |
 | `http_post` | Plain POST for any URL. Same 402 awareness as `http_get`. |
 
